@@ -54,6 +54,11 @@ strip = true
 codegen-units = 1
 panic = "abort"
 
+[profile.bench]
+# Keep symbols so that benchmark profiles (CodSpeed flame graphs) show function names.
+strip = "none"
+debug = "line-tables-only"
+
 [profile.wasm-test]
 inherits = "release"
 # Fixes an incredibly slow compilation of `curve25519-dalek` package.
