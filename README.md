@@ -14,6 +14,7 @@ Swift for iOS and Java (Kotlin) for Android.
 [![Kotlin CI](https://github.com/trustwallet/wallet-core/actions/workflows/kotlin-ci.yml/badge.svg)](https://github.com/trustwallet/wallet-core/actions/workflows/kotlin-ci.yml)
 [![Docker CI](https://github.com/trustwallet/wallet-core/actions/workflows/docker.yml/badge.svg)](https://github.com/trustwallet/wallet-core/actions/workflows/docker.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TrustWallet_wallet-core&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TrustWallet_wallet-core)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/77ROPNZPOVRPCTCTO7PQ/wallet-core?utm_source=badge)
 
 [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/trustwallet/wallet-core)
 ![GitHub](https://img.shields.io/github/license/TrustWallet/wallet-core.svg)
@@ -38,6 +39,19 @@ The full list is [here](docs/registry.md).
 
 For build instructions, see [developer.trustwallet.com/wallet-core/building](https://developer.trustwallet.com/wallet-core/building).
 
+
+# Benchmarks
+
+The Rust benchmarks (hashing, key derivation, signing, `AnySigner` and `AnyAddress`) live in the
+`benches/` directories of `tw_hash`, `tw_keypair` and `tw_tests`. They run on every pull request with
+[CodSpeed](https://codspeed.io). To run them locally:
+
+```shell
+cargo install cargo-codspeed --locked
+cd rust
+cargo codspeed build
+cargo codspeed run
+```
 
 # Using from your project
 

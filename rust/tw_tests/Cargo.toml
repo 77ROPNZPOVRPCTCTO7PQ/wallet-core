@@ -23,3 +23,11 @@ tw_solana = { path = "../chains/tw_solana" }
 tw_ton = { path = "../chains/tw_ton" }
 tw_ton_sdk = { path = "../frameworks/tw_ton_sdk" }
 tw_utxo = { path = "../frameworks/tw_utxo" }
+
+# The benchmark harness does not build for WASM targets, where the tests also run.
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+divan = { package = "codspeed-divan-compat", version = "6.1.0" }
+
+[[bench]]
+name = "any_signer"
+harness = false

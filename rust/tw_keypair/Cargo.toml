@@ -42,3 +42,11 @@ tw_macros = { path = "../tw_macros" }
 serde_json = "1.0"
 tw_keypair = { path = "./", features = ["test-utils"] }
 tw_memory = { path = "../tw_memory", features = ["test-utils"] }
+
+# The benchmark harness does not build for WASM targets, where the tests also run.
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+divan = { package = "codspeed-divan-compat", version = "6.1.0" }
+
+[[bench]]
+name = "keypair"
+harness = false
